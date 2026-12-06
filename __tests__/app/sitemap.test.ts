@@ -9,6 +9,10 @@ const APP_DIR = path.resolve(__dirname, '..', '..', 'src', 'app')
 // (error boundaries, manifest, etc.) — exclude these from the route audit.
 const NOT_A_PUBLIC_ROUTE = new Set<string>(['error.tsx', 'not-found.tsx'])
 
+// Routes that only link elsewhere and so stay out of the sitemap: the old
+// standalone toolkit URL now just points to the toolkit on the homepage.
+const LINK_ONLY_ROUTES = new Set<string>(['/micromobility-information-and-resources/'])
+
 /**
  * Walk src/app/ and return every directory that owns a page.tsx, expressed
  * as the URL path the route would render at ('/foo', '/foo/bar', '/').
@@ -40,7 +44,9 @@ function discoverPublicRoutes(dir: string, prefix = ''): string[] {
 
 describe('sitemap.ts', () => {
   it('lists every page.tsx route exactly once', () => {
-    const discovered = discoverPublicRoutes(APP_DIR).sort()
+    const discovered = discoverPublicRoutes(APP_DIR)
+      .filter((r) => !LINK_ONLY_ROUTES.has(r))
+      .sort()
     const sitemapPaths = routes.map((r) => r.path).sort()
 
     expect(sitemapPaths).toEqual(discovered)
@@ -64,6 +70,11 @@ describe('sitemap.ts', () => {
     const urls = sitemap().map((e) => e.url)
     expect(urls).toContain(siteConfig.url.replace(/\/$/, '') + '/about-us/')
     expect(urls).toContain(siteConfig.url.replace(/\/$/, '') + '/team/')
+  })
+
+  it('leaves out the old standalone toolkit URL, which only links to the homepage toolkit', () => {
+    const toolkit = siteConfig.url.replace(/\/$/, '') + '/micromobility-information-and-resources/'
+    expect(sitemap().filter((e) => e.url === toolkit)).toHaveLength(0)
   })
 
   it('uses priority 1.0 for the root route only', () => {
