@@ -82,9 +82,12 @@ export default defineConfig({
     },
   ],
 
-  // Run local dev server before starting the tests
+  // Serve the static build before starting the tests. Plain `serve` (not the
+  // single-page `-s` mode that `pnpm run preview` uses) answers each route with
+  // its own page and unknown URLs with the 404 page, as GitHub Pages does, so
+  // specs can test pages other than `/`.
   webServer: {
-    command: 'pnpm run preview',
+    command: 'pnpm exec serve out -l 3000',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,

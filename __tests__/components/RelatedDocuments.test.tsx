@@ -17,8 +17,9 @@ describe('getDocumentsForRoute', () => {
 })
 
 describe('RelatedDocuments', () => {
-  // The three pages the charity called out in issue #101.
-  it.each(['contest', 'post-healthy-ideas', 'micromobility-information-and-resources'])(
+  // The pages the charity called out in issue #101. The third, the standalone
+  // micromobility page, is retired; its toolkit is on the homepage (#161).
+  it.each(['contest', 'post-healthy-ideas'])(
     'lists documents and links the library on /%s',
     (slug) => {
       render(<RelatedDocuments route={slug} />)
@@ -34,6 +35,15 @@ describe('RelatedDocuments', () => {
       }
     }
   )
+
+  it('leaves out only the excluded documents', () => {
+    const docs = getDocumentsForRoute('post-healthy-ideas')
+    const [hidden, ...kept] = docs
+    render(<RelatedDocuments route="post-healthy-ideas" exclude={[hidden.slug]} />)
+    expect(screen.queryByRole('link', { name: hidden.title })).not.toBeInTheDocument()
+    for (const doc of kept)
+      expect(screen.getByRole('link', { name: doc.title })).toBeInTheDocument()
+  })
 
   it('renders nothing when the page has no documents', () => {
     const { container } = render(<RelatedDocuments route="about-us" />)

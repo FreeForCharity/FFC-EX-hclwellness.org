@@ -2,7 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import ArticleCard from '@/components/ArticleCard'
-import { getArticles } from '@/lib/content'
+import { getBlogIndexArticles } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'Blog & News',
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 export default function BlogIndex() {
-  const articles = getArticles()
+  const articles = getBlogIndexArticles()
 
   return (
     <article className="mx-auto w-full max-w-6xl px-4 py-12">

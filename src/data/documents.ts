@@ -127,8 +127,6 @@ export const DOCUMENT_GROUPS: DocumentGroup[] = [
         title: 'Low-Speed Vehicle Fact Sheet (2021)',
         file: '/wp-content/uploads/2026/04/low_speed_fact_sheet_2021_final.pdf',
         description: 'Fact sheet on low-speed vehicles and pedestrian safety.',
-        sourceRoute: '/micromobility-information-and-resources',
-        sourceLabel: 'Micromobility Information and Resources',
       },
       {
         slug: 'draft-model-k12-micromobility-policy',
@@ -136,24 +134,21 @@ export const DOCUMENT_GROUPS: DocumentGroup[] = [
         file: '/wp-content/uploads/2026/05/MIcromobility-School-district-draft-policy.pdf',
         description:
           'Draft school-district micromobility policy modeled on the Villanova University policy.',
-        sourceRoute: '/micromobility-information-and-resources',
-        sourceLabel: 'Micromobility Information and Resources',
+        // Listed in the homepage toolkit's Micromobility Safety section.
+        sourceRoute: '/micromobility-safety/',
+        sourceLabel: 'Micromobility & Safety Toolkit',
       },
       {
         slug: 'safe-kids-helmet-fit-test',
         title: 'Safe Kids — Helmet Fit Test (English / Spanish)',
         file: '/wp-content/uploads/2026/04/Safe-Kids-Helmet-Fit-Test-English_Spanish-2024-2.pdf',
         description: 'Bilingual helmet fit-test guide for parents and students (Safe Kids, 2024).',
-        sourceRoute: '/micromobility-information-and-resources',
-        sourceLabel: 'Micromobility Information and Resources',
       },
       {
         slug: 'ride-smart-stay-safe',
         title: 'Ride Smart, Stay Safe — Your Choices Matter',
         file: '/wp-content/uploads/2026/04/Ride-Smart-Stay-Safe-Your-Choices-Matter.pdf',
         description: 'Educational flyer on safe riding choices for students.',
-        sourceRoute: '/micromobility-information-and-resources',
-        sourceLabel: 'Micromobility Information and Resources',
       },
       {
         slug: 'powered-personal-transportation-devices',
@@ -161,8 +156,9 @@ export const DOCUMENT_GROUPS: DocumentGroup[] = [
         file: '/wp-content/uploads/2026/04/Powered-Personal-Transportation-Devices-as-of-June-2024-2.pdf',
         description:
           'Overview of powered personal transportation devices, current as of June 2024.',
-        sourceRoute: '/micromobility-information-and-resources',
-        sourceLabel: 'Micromobility Information and Resources',
+        // Listed in the homepage toolkit's Micromobility Safety section.
+        sourceRoute: '/micromobility-safety/',
+        sourceLabel: 'Micromobility & Safety Toolkit',
       },
       {
         slug: 'wilson-school-district-policy-223',
@@ -170,8 +166,9 @@ export const DOCUMENT_GROUPS: DocumentGroup[] = [
         file: '/wp-content/uploads/2026/10/wilson-school-district-policy-223.pdf',
         description:
           'School-district policy on skateboards, bicycles, scooters, e-bikes and motor vehicles on school property.',
-        sourceRoute: '/micromobility-information-and-resources',
-        sourceLabel: 'Micromobility Information and Resources',
+        // Listed in the homepage toolkit's Micromobility Safety section.
+        sourceRoute: '/micromobility-safety/',
+        sourceLabel: 'Micromobility & Safety Toolkit',
         // Printed from Word: the text layer drops every "ff" ("O ice", "a ected").
         ocr: true,
       },

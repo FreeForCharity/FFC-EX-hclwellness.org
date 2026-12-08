@@ -32,6 +32,18 @@ export const routes: readonly SitemapEntry[] = [
   { path: '/blog/', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/blog/teen-health/', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/documents/', changeFrequency: 'monthly', priority: 0.6 },
+  // Micromobility & Safety toolkit sections, one page each.
+  { path: '/getting-started/', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/safe-routes-to-school/', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/micromobility-safety/', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/pa-school-regulations/', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/training-and-education/', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/evidence-and-more/', changeFrequency: 'monthly', priority: 0.6 },
+  {
+    path: '/bringing-safe-routes-to-school-to-life/',
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  },
   { path: '/privacy-policy/', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/cookie-policy/', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/terms-of-service/', changeFrequency: 'yearly', priority: 0.2 },

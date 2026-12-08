@@ -12,9 +12,19 @@ import { getDocumentsForRoute } from '@/data/documents'
  * — and points at the Documents Library for the full collection.
  *
  * Renders nothing on pages that have no documents.
+ *
+ * `exclude` leaves out documents (by slug) that the page already links in its
+ * own content, so a visitor doesn't meet the same title twice pointing at two
+ * different places. Other pages pass nothing and list every document.
  */
-export default function RelatedDocuments({ route }: { route: string }) {
-  const docs = getDocumentsForRoute(route)
+export default function RelatedDocuments({
+  route,
+  exclude = [],
+}: {
+  route: string
+  exclude?: readonly string[]
+}) {
+  const docs = getDocumentsForRoute(route).filter((doc) => !exclude.includes(doc.slug))
   if (docs.length === 0) return null
 
   return (
