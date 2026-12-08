@@ -412,6 +412,24 @@ async function checkSiteConfigUrl() {
   } catch {
     errors.push(`src/lib/site.config.ts: siteConfig.url "${raw}" is not a parseable URL.`)
   }
+
+  // When the site deploys to a custom domain (public/CNAME present), every
+  // canonical, Open Graph, sitemap and robots URL is built from siteConfig.url.
+  // If it still names another host, search engines are pointed at pages that
+  // don't exist there.
+  let customDomain = ''
+  try {
+    customDomain = (await readFile(join(ROOT, 'public', 'CNAME'), 'utf8')).trim()
+  } catch {
+    /* no CNAME: github.io subpath deploy, nothing to compare */
+  }
+  if (customDomain && hostnameOf(raw) !== customDomain) {
+    errors.push(
+      `src/lib/site.config.ts: siteConfig.url "${raw}" does not match public/CNAME ` +
+        `("${customDomain}"). Set url to "https://${customDomain}" so canonical links, ` +
+        `the sitemap and robots.txt point at the live site.`
+    )
+  }
 }
 
 async function checkSecurityTxtSync() {
