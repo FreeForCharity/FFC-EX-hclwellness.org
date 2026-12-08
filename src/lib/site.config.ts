@@ -71,10 +71,12 @@ export const siteConfig: SiteConfig = {
     'Healthy Community Lifespaces provides equity, innovative strategies, and education for all systems to transform into inclusive healthy environments—empowering communities and individuals to make evidence-based choices in their pursuit of healthy lifespaces.',
   shortDescription:
     'Promoting equity, evidence-based choices, and healthy environments for communities and individuals.',
-  // Bare origin. Published to the GitHub Pages default project location; the
-  // /FFC-EX-hclwellness.org project subpath is applied by siteUrl()/assetPath()
-  // via NEXT_PUBLIC_BASE_PATH (set by the deploy workflow when no CNAME exists).
-  url: 'https://freeforcharity.github.io',
+  // Bare origin of the live site. Must match public/CNAME: canonical links,
+  // Open Graph/Twitter URLs, sitemap.xml and robots.txt are all built from it.
+  // (A github.io subpath deploy with no CNAME would use
+  // https://freeforcharity.github.io and get its /<repo> subpath from
+  // NEXT_PUBLIC_BASE_PATH.) The drift checker enforces the CNAME match.
+  url: 'https://hclwellness.org',
   twitterHandle: '',
   contactEmail: 'Healthycommunitylifespaces@gmail.com',
   keywords: [
