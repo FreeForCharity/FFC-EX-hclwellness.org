@@ -3,6 +3,7 @@ import type { ToolkitSubsection as ToolkitSubsectionData } from '@/data/micromob
 import EvidenceTable from './EvidenceTable'
 import ToolkitResourceLink from './ToolkitResourceLink'
 import ToolkitText from './ToolkitText'
+import { assetPath } from '@/lib/assetPath'
 
 /**
  * A guidance subsection: a heading (`h3` in a toolkit section, `h2` on a page)
@@ -78,7 +79,7 @@ export default function ToolkitSubsection({
               <figure key={i} className="mt-4 max-w-3xl">
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export, like the site's other images */}
                 <img
-                  src={block.src}
+                  src={assetPath(block.src)}
                   width={block.width}
                   height={block.height}
                   alt={block.alt}
@@ -88,7 +89,7 @@ export default function ToolkitSubsection({
                 <figcaption className="mt-2 text-sm text-gray-600">
                   {block.caption}{' '}
                   <a
-                    href={block.src}
+                    href={assetPath(block.src)}
                     className="font-semibold text-blue-700 underline hover:text-blue-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-800"
                   >
                     Open the chart image

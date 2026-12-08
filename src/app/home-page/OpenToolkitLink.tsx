@@ -17,11 +17,26 @@ export default function OpenToolkitLink({ className }: { className?: string }) {
       href={TOOLKIT_HOME_HREF}
       className={className}
       onClick={(event) => {
+        // Leave Ctrl/Cmd/Shift/Alt clicks and non-primary buttons to the
+        // browser, so they still open a new tab or window.
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return
+        }
         if (window.location.hash !== `#${TOOLKIT_NAV_ID}`) return
         const nav = document.getElementById(TOOLKIT_NAV_ID)
         if (!nav) return
         event.preventDefault()
         nav.scrollIntoView()
+        // Move keyboard focus with the scroll, so the next Tab reaches the
+        // toolkit sections rather than whatever sits after this link.
+        if (!nav.hasAttribute('tabindex')) nav.setAttribute('tabindex', '-1')
+        nav.focus({ preventScroll: true })
       }}
     >
       Open the Toolkit
