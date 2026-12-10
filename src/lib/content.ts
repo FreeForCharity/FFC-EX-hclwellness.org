@@ -74,6 +74,7 @@ const STRUCTURAL_SLUGS = new Set<string>([
   'contact-us',
   'contact-form',
   'new-contact-form',
+  '17034-2', // Get in Touch (contact page)
   'blog',
   'news',
   'micromobility-information-and-resources',
