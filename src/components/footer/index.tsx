@@ -20,7 +20,7 @@ const QUICK_LINKS = [
   { label: 'Our Vision', path: '/our-vision' },
   { label: 'Team', path: '/team' },
   { label: 'Volunteer', path: '/volunteer' },
-  { label: 'Evidenced-based resources', path: '/evidenced-based-resources' },
+  { label: 'Evidence-based resources', path: '/evidenced-based-resources' },
   { label: 'Documents', path: '/documents' },
   { label: 'Blog', path: '/blog' },
   { label: 'Contact Us', path: '/contact-us' },
