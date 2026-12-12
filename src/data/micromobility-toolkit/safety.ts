@@ -9,8 +9,6 @@ import type { ToolkitSection } from './types'
  * - "Be Pro-active" starts at "Policies must be aligned…". The opening
  *   sentence about PBIS is incomplete in the source and is added once HCL
  *   approves a corrected wording.
- * - The PennDOT Micromobility Information Sheet (Publication 944) is listed
- *   without a link until its official URL is confirmed.
  * - The Pennsylvania certificate trainings are marked "Coming soon".
  */
 export const micromobilitySafety: ToolkitSection = {
@@ -99,6 +97,16 @@ export const micromobilitySafety: ToolkitSection = {
         {
           type: 'resources',
           resources: [
+            {
+              title: 'PA Micromobility Information Sheet, PennDOT Pub. 944',
+              href: 'https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/pubsforms/publications/pub%20944.pdf',
+              kind: 'external',
+            },
+            {
+              title: 'Boost Your E-bike Knowledge, PennDOT Pub. 885',
+              href: 'https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/pubsforms/publications/pub%20885.pdf',
+              kind: 'external',
+            },
             {
               title: 'Safety Tips | Safe Kids Worldwide',
               href: 'https://www.safekids.org/bike',
