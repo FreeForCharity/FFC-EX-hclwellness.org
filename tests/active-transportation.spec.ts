@@ -38,8 +38,16 @@ for (const width of [375, 1280]) {
     const links = resources.locator('a[href^="https://"]')
     await expect(links.first()).toContainText('Riding a Bike (PennDOT)')
     const urls = await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))
-    expect(urls).toHaveLength(49)
+    // The original PennDOT link plus 46 SHIP resources, one of which has two parts.
+    expect(urls).toHaveLength(48)
     expect(new Set(urls).size).toBe(urls.length)
+    await expect(resources.getByRole('link', { name: /Renovate or Replace/ })).toHaveAttribute(
+      'href',
+      'https://www.saveourlandsaveourtowns.org/renovate.html'
+    )
+    await expect(
+      resources.getByRole('link', { name: 'Safe Routes to School', exact: true })
+    ).toHaveAttribute('href', '/safe-routes-to-school/')
     await expect(resources.locator('a[href^="https://drive.google.com/"]')).toHaveCount(6)
     const part1 = resources.getByRole('link', { name: /Bikeology, part 1/ })
     await expect(part1).toHaveAttribute('href', /Bikeology%20Curriculum%20part1.pdf$/)

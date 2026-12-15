@@ -90,7 +90,7 @@ export const activeTransportationResources: ToolkitBlock[] = [
         title: 'Safe Routes to School overview',
         href: 'https://saferoutespartnership.org/safe-routes-school/',
         description:
-          'The Safe Routes Partnership introduces the program and its benefits for students.',
+          'Learn how the program works and read the Safe Routes Partnership’s 2016 report on walking and biking to school.',
         kind: 'external',
       },
       {
@@ -118,7 +118,7 @@ export const activeTransportationResources: ToolkitBlock[] = [
         title: 'Safe Routes to School in Pennsylvania webinar series',
         href: 'https://padowntown.org/article/safe-routes-to-school-webinar-series/',
         description:
-          'Watch Pennsylvania Downtown Center and WalkWorks sessions with program staff and past grant recipients.',
+          'Explore the Pennsylvania Downtown Center and WalkWorks 2022 series with program staff and past grant recipients.',
         kind: 'external',
       },
     ],
@@ -132,13 +132,6 @@ export const activeTransportationResources: ToolkitBlock[] = [
         href: 'https://www.saveourlandsaveourtowns.org/renovate.html',
         description:
           'The Pennsylvania Department of Education, Pennsylvania School Boards Association, Pennsylvania Historic Schools Task Force and AIA Pennsylvania examine how schools can reuse older buildings. Save Our Land, Save Our Towns hosts the report.',
-        kind: 'external',
-      },
-      {
-        title: 'WalkWorks school travel resources',
-        href: 'https://padowntown.org/programs/walkworks/',
-        description:
-          'The Pennsylvania Downtown Center’s March 2024 webinar “Active Travel to Schools” covered walking and biking to school. Its WalkWorks page offers related planning resources.',
         kind: 'external',
       },
     ],
