@@ -38,9 +38,14 @@ for (const width of [375, 1280]) {
     const links = resources.locator('a[href^="https://"]')
     await expect(links.first()).toContainText('Riding a Bike (PennDOT)')
     const urls = await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))
-    // The original PennDOT link plus 46 SHIP resources, one of which has two parts.
-    expect(urls).toHaveLength(48)
+    // The original PennDOT link plus 47 SHIP resources, one of which has two parts.
+    expect(urls).toHaveLength(49)
     expect(new Set(urls).size).toBe(urls.length)
+    const recording = resources.getByRole('link', {
+      name: /Active Travel to Schools webinar \(March 2024\)/,
+    })
+    await expect(recording).toHaveAttribute('href', /^https:\/\/vimeo\.com\/\d+\/[a-z0-9]+$/)
+    await expect(resources.locator('iframe, video, embed, object')).toHaveCount(0)
     await expect(resources.getByRole('link', { name: /Renovate or Replace/ })).toHaveAttribute(
       'href',
       'https://www.saveourlandsaveourtowns.org/renovate.html'

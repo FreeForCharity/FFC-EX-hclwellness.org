@@ -134,6 +134,13 @@ export const activeTransportationResources: ToolkitBlock[] = [
           'The Pennsylvania Department of Education, Pennsylvania School Boards Association, Pennsylvania Historic Schools Task Force and AIA Pennsylvania examine how schools can reuse older buildings. Save Our Land, Save Our Towns hosts the report.',
         kind: 'external',
       },
+      {
+        title: 'Active Travel to Schools webinar (March 2024)',
+        href: 'https://vimeo.com/1254880214/f626a258ba',
+        description:
+          'Sam Pearson of the Pennsylvania Downtown Center discusses walking and biking to school as part of the Whole School, Whole Community, Whole Child initiative.',
+        kind: 'external',
+      },
     ],
   },
   {
