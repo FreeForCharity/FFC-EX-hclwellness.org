@@ -32,6 +32,7 @@ export const routes: readonly SitemapEntry[] = [
   { path: '/blog/', changeFrequency: 'weekly', priority: 0.7 },
   { path: '/blog/teen-health/', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/documents/', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/pennsylvania-health-resources/', changeFrequency: 'monthly', priority: 0.6 },
   // Micromobility & Safety toolkit sections, one page each.
   { path: '/getting-started/', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/safe-routes-to-school/', changeFrequency: 'monthly', priority: 0.6 },

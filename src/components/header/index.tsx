@@ -38,6 +38,7 @@ const NAV: NavItem[] = [
       { label: 'Micromobility & Safety', path: '/#toolkit-sections' },
       { label: 'Annual Summary & Plan', path: '/summary-24-25-plan-2025-26' },
       { label: 'Post Healthy Ideas', path: '/post-healthy-ideas' },
+      { label: 'Pennsylvania Health Resources', path: '/pennsylvania-health-resources' },
     ],
   },
   {
@@ -81,13 +82,13 @@ const Header: React.FC = () => {
                 <li key={item.label} className="group relative">
                   <button
                     type="button"
-                    className="flex items-center gap-1 rounded px-3 py-2 text-sm font-medium text-gray-700 hover:text-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
+                    className="flex items-center gap-1 rounded px-1 py-2 text-sm font-medium text-gray-700 hover:text-green-700 xl:px-2 2xl:px-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
                     aria-haspopup="true"
                   >
                     {item.label}
                     <FiChevronDown aria-hidden className="text-xs" />
                   </button>
-                  <ul className="invisible absolute left-0 top-full z-10 min-w-56 rounded-md border border-gray-100 bg-white py-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <ul className="invisible absolute left-0 top-full z-10 min-w-56 rounded-md border border-gray-100 bg-white py-2 opacity-0 shadow-lg transition focus-within:z-20 group-last:right-0 group-last:left-auto group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                     {item.children.map((c) => (
                       <li key={c.label + c.path}>
                         <Link
@@ -104,7 +105,7 @@ const Header: React.FC = () => {
                 <li key={item.label}>
                   <Link
                     href={item.path!}
-                    className="rounded px-3 py-2 text-sm font-medium text-gray-700 hover:text-green-700"
+                    className="rounded px-1 py-2 text-sm font-medium text-gray-700 hover:text-green-700 xl:px-2 2xl:px-3"
                   >
                     {item.label}
                   </Link>
@@ -137,7 +138,10 @@ const Header: React.FC = () => {
 
       {/* Mobile navigation */}
       {mobileOpen && (
-        <nav aria-label="Mobile" className="border-t border-gray-100 bg-white lg:hidden">
+        <nav
+          aria-label="Mobile"
+          className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-gray-100 bg-white lg:hidden"
+        >
           <ul className="space-y-1 px-4 py-3">
             {NAV.map((item) => (
               <li key={item.label}>
@@ -159,7 +163,7 @@ const Header: React.FC = () => {
                         <li key={c.label + c.path}>
                           <Link
                             href={c.path}
-                            className="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-green-50"
+                            className="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-green-50 focus-visible:outline-2 focus-visible:outline-green-800"
                             onClick={() => setMobileOpen(false)}
                           >
                             {c.label}
