@@ -31,6 +31,34 @@ const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/
 // target and the "Documents on this page" panel.
 const PAGE_IDS = ['main-content', 'documents-on-this-page']
 const PRIVATE_HOSTS = /(^|\.)(docs|drive)\.google\.com$|(^|\.)googleusercontent\.com$/
+// Only these six public viewers were checked signed out for the training page.
+// Match both the resource and exact URL. Other files, edit links and redirects stay blocked.
+const PUBLIC_TRAINING_VIEWERS = new Map([
+  [
+    'Safe Routes Philly bicycle safety activity book',
+    'https://drive.google.com/file/d/1QMLVk_XqQM7z0v6omQVNsP5awk8zHXi3/view',
+  ],
+  [
+    'Los Angeles traffic safety coloring pages',
+    'https://drive.google.com/drive/folders/1hUWMPHxc1x8wkIojMWjZMs6QSdvM8DvR',
+  ],
+  [
+    'Design Your Dream Bike Helmet',
+    'https://drive.google.com/file/d/1b2tkarMmIn0Zl-Ls8Nn31H7e2-OaubTR/view?usp=drive_link',
+  ],
+  [
+    'Balance bike coloring page (PNG)',
+    'https://drive.google.com/file/d/12SgAMz5VQ6XTyAXEZYSts6_VMlx7yV1U/view?usp=drive_link',
+  ],
+  [
+    'Draw your balance bike trip (Photoshop file)',
+    'https://drive.google.com/file/d/1DDwim8LZNAV7lQ1d5crHQvlaSzSeuytf/view?usp=drive_link',
+  ],
+  [
+    'Balance bike bingo',
+    'https://drive.google.com/file/d/1_qU0-5OX2wga5rO2KqF44-VaTBcxeYPY/view?usp=drive_link',
+  ],
+])
 const TRACKING_PARAM = /^(utm_|fbclid$|gclid$|mc_|cmp$|_hs)/i
 
 const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`)
@@ -64,7 +92,12 @@ export function findProblems(sections: readonly ToolkitSection[], routes: Set<st
   const anchors = new Set<string>([...sections.map((s) => s.id), ...TOOLKIT_FIXED_IDS])
 
   /** Checks one link, wherever it appears. */
-  const checkLink = (at: string, href: string, kind: ToolkitResourceKind | 'inline') => {
+  const checkLink = (
+    at: string,
+    href: string,
+    kind: ToolkitResourceKind | 'inline',
+    trainingResource?: string
+  ) => {
     const external = kind === 'external' || (kind === 'inline' && /^https?:/.test(href))
     if (external) {
       let url: URL
@@ -75,7 +108,9 @@ export function findProblems(sections: readonly ToolkitSection[], routes: Set<st
         return
       }
       if (url.protocol !== 'https:') problems.push(`${at}: external link must use https`)
-      if (PRIVATE_HOSTS.test(url.hostname))
+      const publicViewer =
+        trainingResource !== undefined && PUBLIC_TRAINING_VIEWERS.get(trainingResource) === href
+      if (PRIVATE_HOSTS.test(url.hostname) && !publicViewer)
         problems.push(`${at}: links to a private document host (${url.hostname})`)
       for (const key of url.searchParams.keys())
         if (TRACKING_PARAM.test(key)) problems.push(`${at}: remove tracking parameter "${key}"`)
@@ -99,14 +134,14 @@ export function findProblems(sections: readonly ToolkitSection[], routes: Set<st
     }
   }
 
-  const checkResources = (where: string, resources: ToolkitResource[]) => {
+  const checkResources = (where: string, resources: ToolkitResource[], training = false) => {
     if (resources.length === 0) problems.push(`${where}: has no resources`)
     const titles = new Set<string>()
     for (const r of resources) {
       const at = `${where}, "${r.title}"`
       if (titles.has(r.title)) problems.push(`${at}: duplicate title in this group`)
       titles.add(r.title)
-      checkLink(at, r.href, r.kind)
+      checkLink(at, r.href, r.kind, training ? r.title : undefined)
     }
   }
 
@@ -187,7 +222,12 @@ export function findProblems(sections: readonly ToolkitSection[], routes: Set<st
             problems.push(`${blockAt}: image needs its pixel width and height`)
           if (!b.src.startsWith('/') || !fs.existsSync(path.join(process.cwd(), 'public', b.src)))
             problems.push(`${blockAt}: image file ${b.src} is not in public/`)
-        } else checkResources(blockAt, b.resources)
+        } else
+          checkResources(
+            blockAt,
+            b.resources,
+            s.id === 'training-and-education' && sub.title === 'Additional Resources'
+          )
       })
     }
 
@@ -202,6 +242,42 @@ export function findProblems(sections: readonly ToolkitSection[], routes: Set<st
 }
 
 describe('micromobility toolkit data', () => {
+  it('rejects private documents, changed viewer links and misplaced exceptions', () => {
+    const [title, href] = [...PUBLIC_TRAINING_VIEWERS][0]
+    const check = (id: string, name: string, url: string, subsection = 'Additional Resources') =>
+      findProblems(
+        [
+          {
+            id,
+            title: 'Test',
+            button: { label: 'Test' },
+            summary: 'Test',
+            subsections: [
+              {
+                title: subsection,
+                blocks: [
+                  { type: 'resources', resources: [{ title: name, href: url, kind: 'external' }] },
+                ],
+              },
+            ],
+          },
+        ],
+        new Set()
+      )
+    const training = 'training-and-education'
+    for (const errors of [
+      check(training, title, 'https://drive.google.com/file/d/unknown/view'),
+      check(training, title, href.replace('/view', '/edit')),
+      check(training, title, href + '?copy=1'),
+      check(training, 'Different resource', href),
+      check('another-section', title, href),
+      check(training, title, href, 'Another subsection'),
+      check(training, title, 'https://docs.google.com/document/d/unknown/edit'),
+    ]) {
+      expect(errors).toEqual([expect.stringContaining('private document host')])
+    }
+  })
+
   it('has clean section data', () => {
     expect(findProblems(TOOLKIT_SECTIONS, knownRoutes())).toEqual([])
   })

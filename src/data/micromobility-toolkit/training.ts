@@ -1,3 +1,4 @@
+import { activeTransportationResources } from './active-transportation'
 import type { ToolkitSection } from './types'
 
 /**
@@ -174,6 +175,7 @@ export const trainingAndEducation: ToolkitSection = {
             ' sections of this toolkit.',
           ],
         },
+        ...activeTransportationResources,
         {
           type: 'paragraph',
           text: [

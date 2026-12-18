@@ -46,7 +46,7 @@ export type ToolkitBlock =
   | { type: 'list'; items: Array<string | { lead: string; text: string }> }
   /** A highlighted note with a short label, e.g. "Coming soon". */
   | { type: 'note'; label: string; text: ToolkitText }
-  | { type: 'resources'; resources: ToolkitResource[] }
+  | { type: 'resources'; title?: string; resources: ToolkitResource[] }
   /** An evidence table with optional footnotes; see `evidence-table.ts`. */
   | { type: 'table'; table: EvidenceTableData }
   /**

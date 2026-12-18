@@ -20,6 +20,7 @@ export default function ToolkitSubsection({
   headingLevel?: 2 | 3
 }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
+  const ResourceHeading = headingLevel === 2 ? 'h3' : 'h4'
   // A callout uses the site's existing green tints, like the amber note below.
   const box = subsection.callout
     ? 'mt-6 max-w-3xl rounded-r-lg border-l-4 border-green-700 bg-green-50 p-4 sm:p-6'
@@ -66,11 +67,18 @@ export default function ToolkitSubsection({
             )
           case 'resources':
             return (
-              <ul key={i} className="mt-2 divide-y divide-gray-100">
-                {block.resources.map((resource) => (
-                  <ToolkitResourceLink key={resource.href + resource.title} resource={resource} />
-                ))}
-              </ul>
+              <React.Fragment key={i}>
+                {block.title && (
+                  <ResourceHeading className="mt-6 text-lg font-semibold text-gray-900">
+                    {block.title}
+                  </ResourceHeading>
+                )}
+                <ul className="mt-2 divide-y divide-gray-100">
+                  {block.resources.map((resource) => (
+                    <ToolkitResourceLink key={resource.href + resource.title} resource={resource} />
+                  ))}
+                </ul>
+              </React.Fragment>
             )
           case 'table':
             return <EvidenceTable key={i} table={block.table} />
