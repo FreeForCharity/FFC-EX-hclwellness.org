@@ -130,7 +130,23 @@ const Footer: React.FC = () => {
 
       <div className="border-t border-gray-800">
         <p className="mx-auto max-w-7xl px-4 py-6 text-center text-sm text-gray-500 md:px-6 lg:px-8">
-          © {currentYear} Healthy Community Lifespaces. All rights reserved.
+          © {currentYear} Healthy Community Lifespaces. All rights reserved. Supported by{' '}
+          <a
+            href="https://freeforcharity.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-green-400"
+          >
+            Free For Charity
+          </a>
+          {' | '}
+          <a
+            href="https://github.com/FreeForCharity/FFC-EX-hclwellness.org#manage-this-site"
+            rel="noopener"
+            className="underline hover:text-green-400"
+          >
+            Manage this site
+          </a>
         </p>
       </div>
     </footer>
