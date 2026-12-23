@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy | Free For Charity',
-  description: 'Cookie Policy for Free For Charity website',
+  title: 'Cookie Policy | Healthy Community Lifespaces',
+  description: 'Cookie Policy for Healthy Community Lifespaces website',
 }
 
 // Update this date when the policy changes
