@@ -13,7 +13,7 @@
 # The drift checker enforces that /security.txt stays in sync with this file.
 
 Contact: mailto:Healthycommunitylifespaces@gmail.com
-Expires: 2027-01-01T00:00:00.000Z
+Expires: 2027-12-30T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://hclwellness.org/.well-known/security.txt
 Canonical: https://hclwellness.org/security.txt
